@@ -243,7 +243,7 @@ public class MqlMapConfigParser {
    */
   private static class MqlMapEntityResolver implements EntityResolver {
 
-    private static final String MQL_MAP_DTD = "https://raw.githubusercontent.com/yuxiangping/repository/master/mongodb-mql.dtd";
+    private static final String MQL_MAP_DTD = "mongodb-mql.dtd";
 
     private static final Map<String, String> doctypeMap = new HashMap<String, String>(2);
 
@@ -288,18 +288,13 @@ public class MqlMapConfigParser {
     }
 
     private InputSource getInputSource(String path) throws Exception {
-      InputSource source = null;
       if (path != null) {
         InputStream in = ClassLoader.getSystemResourceAsStream(path);
-        source = new InputSource(in);
+        if (in != null) {
+          return new InputSource(in);
+        }
       }
-      
-      if(source.getByteStream() == null) {
-        URL location = new URL(path);
-        URLConnection connect = location.openConnection();
-        source = new InputSource(connect.getInputStream());
-      }
-      return source;
+      return new InputSource(new java.io.StringReader(""));
     }
   }
   
